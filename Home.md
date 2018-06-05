@@ -5,6 +5,7 @@
 
 1. Clone the git repository
 > git clone https://github.com/ThomasValerrianPasca/LWIP.git
+
 > cd LWIP 
 2. Update the environment variables
 > source oaienv 
