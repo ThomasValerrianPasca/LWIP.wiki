@@ -1,7 +1,7 @@
 # Welcome to the LWIP wiki!
 
 ***
-## For building LWIP with noS1 (RF USRP-b200/210)
+## To build and run LWIP eNB withoutS1 (RF USRP-b200/210)
 
 1. Clone the git repository
 > git clone https://github.com/ThomasValerrianPasca/LWIP.git
@@ -20,7 +20,12 @@
 6. Changes that have to be made at the eNB configuration file (which can be found at LWIP/targets/PROJRECT/GENERIC/CONF/enb.band7.tm1.usrpb210.LWIP.conf
 
 ```  ENB_INTERFACE_NAME_FOR_XW = "eth0"   (The interface which you wish to connect to Wi-Fi AP) ```
+
 ```  UE_MAC_ADDRESS_FOR_XW = "ee:dd:ff:aa:bb:cc"   (Set the Wi-Fi MAC address of the UE) ```
+
 This communication happens through ethernet socket
-7. Run the LWIP eNB from LWIP/cmake_targets/lte_nos1_build_oai/build
+
+7. Run LWIP eNB from LWIP/cmake_targets/lte_nos1_build_oai/build
 > ./lte-softmodem-nos1 -O ../../../targets/PROJRECT/GENERIC/CONF/enb.band7.tm1.usrpb210.LWIP.conf
+
+## To build and run LWIP UE withoutS1 (RF USRP-b200/210)
