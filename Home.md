@@ -29,3 +29,8 @@ This communication happens through ethernet socket
 > ./lte-softmodem-nos1 -O ../../../targets/PROJRECT/GENERIC/CONF/enb.band7.tm1.usrpb210.LWIP.conf
 
 ## To build and run LWIP UE withoutS1 (RF USRP-b200/210)
+
+1. Clone the git repository
+> git clone https://github.com/ThomasValerrianPasca/LWIP.git
+
+>git checkout 17b9a9e917ce2a3a8c7004c7b9a221c350ddfe17
