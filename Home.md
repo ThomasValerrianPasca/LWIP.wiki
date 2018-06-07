@@ -1,5 +1,4 @@
-# Welcome to the LWIP wiki!
-
+# Instructions to build and run LWIP
 ***
 ## To build and run LWIP eNB withoutS1 (RF USRP-b200/210)
 
