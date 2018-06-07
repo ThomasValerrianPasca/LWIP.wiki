@@ -17,6 +17,8 @@
 >./build_oai -I  (one time installation)
 5. Build LWIP eNB
 >./build_oai --eNB --noS1 -w USRP 
+
+>./tools/init_nas_nos1 eNB
 6. Changes that have to be made at the eNB configuration file (which can be found at LWIP/targets/PROJRECT/GENERIC/CONF/enb.band7.tm1.usrpb210.LWIP.conf
 
 ```  ENB_INTERFACE_NAME_FOR_XW = "eth0"   (The interface which you wish to connect to Wi-Fi AP) ```
@@ -26,11 +28,27 @@
 This communication happens through ethernet socket
 
 7. Run LWIP eNB from LWIP/cmake_targets/lte_nos1_build_oai/build
-> ./lte-softmodem-nos1 -O ../../../targets/PROJRECT/GENERIC/CONF/enb.band7.tm1.usrpb210.LWIP.conf
+> sudo ./lte-softmodem-nos1 -O ../../../targets/PROJRECT/GENERIC/CONF/enb.band7.tm1.usrpb210.LWIP.conf
 
 ## To build and run LWIP UE withoutS1 (RF USRP-b200/210)
 
 1. Clone the git repository
 > git clone https://github.com/ThomasValerrianPasca/LWIP.git
 
->git checkout 17b9a9e917ce2a3a8c7004c7b9a221c350ddfe17
+>git checkout LWIP_UE
+
+2. Update the environment variables
+> source oaienv 
+
+> cd cmake_targets
+3. Clean the previous build files
+> ./build_oai -c -C
+4. Install missing dependencies
+>./build_oai -I  (one time installation)
+5. Build LWIP eNB
+>./build_oai --UE --noS1 -w USRP 
+
+>./tools/init_nas_nos1 UE
+
+6. Execute the UE binary file created
+> sudo ./lte-softmodem-nos1 -C2660000000 -U --ue-scan-carrier --ue-txgain 95 --ue-rxgain 110 -r25
